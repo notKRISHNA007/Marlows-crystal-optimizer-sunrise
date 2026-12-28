@@ -2,7 +2,9 @@
 
 Ported to Sunrise by Krishna. The original [Marlow's Crystal Optimizer](https://modrinth.com/mod/marlow-crystal-optimizer) (MIT) is by Bram and Marlow. Not affiliated with the original.
 
-> **Early version.** It builds and runs on Windows in single player. Breaking and placing crystals on a server still has to be tried. See [Testing](#testing).
+![A crystal is hit, disappears at once, and the next one is placed](page/demo.gif)
+
+> **Playing on servers?** This Sunrise build needs one extra line in `sunrise-mods.txt`, or most servers refuse you. See [Joining servers](#joining-servers).
 
 ## What it does
 
@@ -23,15 +25,22 @@ This is a native mod for exactly one Sunrise build: Dec 2 (`814d486`).
 2. With a profile on that build, open **Mods**, then the **Installed** tab, and choose **Add from source** > **Local `.smod` file**.
 3. The launcher warns that the mod is unreviewed native code. Choose **Install unreviewed mod**, turn the mod on and start the game.
 
-### Can't join a server: "incompatible payload geckolib"
+### Joining servers
 
-This Sunrise build switches on its GeckoLib library whenever a native mod is installed, and then refuses servers without it. This mod doesn't need GeckoLib. Close the game, open the profile's game folder (the one with `options.txt`) and add this line to `sunrise-mods.txt`:
+Do this once, or joining most servers fails with `incompatible payload geckolib:block_entity_anim_trigger`:
 
-```
-mod.geckolib:false
-```
+1. Close the game.
+2. In the launcher, go to **Home**, open your profile's menu and choose **Open profile folder**.
+3. Open `sunrise-mods.txt` in a text editor. If it isn't there, create it (not `sunrise-mods.txt.txt`).
+4. Add this on its own line and keep the other lines:
 
-Remove the line to join a server that does use GeckoLib.
+   ```
+   mod.geckolib:false
+   ```
+
+5. Save and start the game.
+
+This is a Sunrise problem, not one of this mod: with any native mod installed, this Sunrise build also switches on its GeckoLib library, then refuses every server that doesn't have it. The line switches GeckoLib off, which this mod doesn't need. A mod can't do it for you. A mod that needs GeckoLib switches it back on, and a server that uses GeckoLib needs the line removed.
 
 ### Building it yourself
 
@@ -77,10 +86,12 @@ On a server, try these:
 
 ## Publishing
 
-The page in Sunrise's registry comes from `page.toml` and `page/`. Before the first release:
+The page in Sunrise's registry comes from `page.toml` and `page/`. **Don't release for Sunrise `814d486`.** Since Dec 21 the registry's release workflow packs with a tool that writes a `game` line into the manifest, and that build refuses it (``unknown field `game` ``). Move the mod to a newer Sunrise build first. Until then, `download/marlowcrystal.smod` is the way to install it.
+
+Before the first release:
 
 1. Test the mod in game, see [Testing](#testing).
-2. Replace the diagram in `page/` with a real screenshot, or add one, and list it in `page.toml`.
+2. Check the pictures in `page/` and their captions in `page.toml`. The registry takes PNG and JPEG only, so `page/demo.png` is the animated PNG of `page/demo.gif`.
 3. Make this repository public and register it at <https://playsunrise.net/mods/submit>.
 4. Run `cargo sunrise-mod release patch --check`, then the same without `--check`. It sets the version, pushes the tag, and GitHub builds the release.
 

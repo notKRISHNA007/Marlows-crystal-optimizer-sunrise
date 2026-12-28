@@ -12,13 +12,30 @@ An end crystal you break normally stays in the way until the server's answer arr
 
 **Network use:** the mod asks Modrinth or GitHub for new versions of the original mod and writes the result to the log. On a server it also reports the mod's version, as the original does.
 
+**Can't join a server?** Sunrise Dec 2 (`814d486`) switches on its GeckoLib library whenever a native mod is installed, then refuses servers without it ("incompatible payload geckolib"). Close the game, open your profile's folder from the launcher and add this line to `sunrise-mods.txt`:
+
+```
+mod.geckolib:false
+```
+
 **Known limit:** hidden crystals still show their F3+B hitbox.
 """
 homepage = "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-sunrise"
 issues = "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-sunrise/issues"
 categories = ["optimization"]
 
-# A diagram. Replace it with a real screenshot, or add one, before the first release.
+[[screenshots]]
+path = "page/demo.png"
+caption = "On a server: the crystal is gone as soon as it is hit, and the next one is placed"
+
+[[screenshots]]
+path = "page/instant-break.png"
+caption = "Hit, gone before the explosion arrives, next one placed"
+
+[[screenshots]]
+path = "page/gameplay.png"
+caption = "End crystals on a server"
+
 [[screenshots]]
 path = "page/how-it-works.png"
 caption = "Diagram: when you can place the next crystal, without and with the mod"
