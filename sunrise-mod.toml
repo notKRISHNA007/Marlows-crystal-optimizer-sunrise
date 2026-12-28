@@ -15,3 +15,42 @@ capabilities = ["registries"]
 game = "26.3"
 sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+# The click-handling functions have no replacement slot, so the hooks reach the game through this setter.
+[[native.module]]
+id = "game"
+file = "crates/sunrise-client-gameplay/src/game/native_hooks/client_options_client.rs"
+name = "fnr_marlow"
+source = "src/mixins/support.rs"
+
+[[native.mixin]]
+id = "request"
+target = "sunrise_client_gameplay::game::native_hooks::client_options::crate::game::ClientGame<'_>::set_session_view_bobbing"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/request.rs"
+bindings = [{ name = "game", ty = "&mut crate::game::ClientGame<'_>", value = "&mut *self" }]
+
+# Level.getEntities: what the pick leaves out while it looks past a hidden crystal.
+[[native.mixin]]
+id = "pick"
+target = "sunrise_gameplay_common::game::dragon_common::Crystal::bounds"
+kind = "RETURN"
+helper = "src/mixins/pick.rs"
+bindings = [
+    { name = "crystal", ty = "&Crystal", value = "self" },
+    { name = "bounds", ty = "Aabb", value = "$value" },
+]
+
+# ClientLevel.entitiesForRendering: a hidden crystal is not drawn.
+[[native.mixin]]
+id = "draw"
+target = "sunrise_client_gameplay::game::client_side::entity_client::draw_runs"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/draw.rs"
+bindings = [
+    { name = "lists", ty = "EntityLists<'_>", value = "lists" },
+    { name = "extra", ty = "&DrawExtras<'_>", value = "&extra" },
+    { name = "runs", ty = "&mut Vec<DrawRun>", value = "&mut *runs" },
+]
