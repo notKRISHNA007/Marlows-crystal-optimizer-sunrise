@@ -14,8 +14,8 @@ An end crystal you break normally stays in the way until the server's answer arr
 
 **Known limit:** hidden crystals still show their F3+B hitbox.
 """
-homepage = "https://github.com/notKRISHNA007/Marlows-crystal-sunrise"
-issues = "https://github.com/notKRISHNA007/Marlows-crystal-sunrise/issues"
+homepage = "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-sunrise"
+issues = "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-sunrise/issues"
 categories = ["optimization"]
 
 # A diagram. Replace it with a real screenshot, or add one, before the first release.
