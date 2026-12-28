@@ -1,0 +1,24 @@
+summary = "Crystals you break disappear at once instead of when the server answers."
+description = """
+A port of [Marlow's Crystal Optimizer](https://modrinth.com/mod/marlow-crystal-optimizer) by Bram and Marlow to Sunrise. Not affiliated with the original.
+
+An end crystal you break normally stays in the way until the server's answer arrives. With this mod it disappears as soon as you hit it, so you can aim and place past it right away.
+
+- **Nothing is removed on your side only.** The crystal is hidden. If the server didn't accept the hit, it shows again, at the latest after 30 ticks (1.5 seconds).
+- **Only hits that count.** A crystal is hidden only if your hit would really break it.
+- **Client-side.** The server doesn't need the mod, and it can turn it off for its players.
+
+**Settings**, in Options > Mods: *Keep Render* keeps drawing a broken crystal until the server removes it. *Update Source* and *Experimental Builds* choose where to look for new versions of the original mod.
+
+**Network use:** the mod asks Modrinth or GitHub for new versions of the original mod and writes the result to the log. On a server it also reports the mod's version, as the original does.
+
+**Known limit:** hidden crystals still show their F3+B hitbox.
+"""
+homepage = "https://github.com/notKRISHNA007/Marlows-crystal-sunrise"
+issues = "https://github.com/notKRISHNA007/Marlows-crystal-sunrise/issues"
+categories = ["optimization"]
+
+# A diagram. Replace it with a real screenshot, or add one, before the first release.
+[[screenshots]]
+path = "page/how-it-works.png"
+caption = "Diagram: when you can place the next crystal, without and with the mod"

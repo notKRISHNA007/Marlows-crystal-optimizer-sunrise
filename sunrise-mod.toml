@@ -2,8 +2,7 @@ id = "marlowcrystal"
 name = "Marlow's Crystal Optimizer"
 version = "0.1.0"
 description = "Optimization that fixes waiting on the server after crystal break before end crystal entities are cleaned."
-# TODO: your name.
-authors = []
+authors = ["notKRISHNA007"]
 license = "MIT"
 credits = "Port of Marlow's Crystal Optimizer by Bram, Marlow (MIT, https://modrinth.com/mod/marlow-crystal-optimizer). Not affiliated with Marlow's Crystal Optimizer."
 api = "0.2"

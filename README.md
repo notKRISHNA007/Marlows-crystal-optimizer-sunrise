@@ -61,7 +61,14 @@ On a server, try these:
 - `src/session.rs`, `src/protocol.rs`, `src/notice.rs`: the messages to and from the server.
 - `src/settings.rs`, `src/update.rs`, `src/version.rs`: the settings and the update check.
 
-Before publishing: put your name in `authors` in `sunrise-mod.toml` and add a `page.toml`.
+## Publishing
+
+The page in Sunrise's registry comes from `page.toml` and `page/`. Before the first release:
+
+1. Test the mod in game, see [Testing](#testing).
+2. Replace the diagram in `page/` with a real screenshot, or add one, and list it in `page.toml`.
+3. Make this repository public and register it at <https://playsunrise.net/mods/submit>.
+4. Run `cargo sunrise-mod release patch --check`, then the same without `--check`. It sets the version, pushes the tag, and GitHub builds the release.
 
 ## License
 
