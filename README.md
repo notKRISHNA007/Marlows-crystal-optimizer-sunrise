@@ -84,17 +84,6 @@ On a server, try these:
 - `src/session.rs`, `src/protocol.rs`, `src/notice.rs`: the messages to and from the server.
 - `src/settings.rs`, `src/update.rs`, `src/version.rs`: the settings and the update check.
 
-## Publishing
-
-The page in Sunrise's registry comes from `page.toml` and `page/`. **Don't release for Sunrise `814d486`.** Since Dec 21 the registry's release workflow packs with a tool that writes a `game` line into the manifest, and that build refuses it (``unknown field `game` ``). Move the mod to a newer Sunrise build first. Until then, `download/marlowcrystal.smod` is the way to install it.
-
-Before the first release:
-
-1. Test the mod in game, see [Testing](#testing).
-2. Check the pictures in `page/` and their captions in `page.toml`. The registry takes PNG and JPEG only, so `page/demo.png` is the animated PNG of `page/demo.gif`.
-3. Make this repository public and register it at <https://playsunrise.net/mods/submit>.
-4. Run `cargo sunrise-mod release patch --check`, then the same without `--check`. It sets the version, pushes the tag, and GitHub builds the release.
-
 ## License
 
 MIT, as the original. See [LICENSE](LICENSE).
