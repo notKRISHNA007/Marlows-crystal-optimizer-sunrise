@@ -1,6 +1,6 @@
 # Marlow's Crystal Optimizer for Sunrise
 
-Port of Marlow's Crystal Optimizer by Bram, Marlow (MIT, https://modrinth.com/mod/marlow-crystal-optimizer). Not affiliated with Marlow's Crystal Optimizer.
+Ported to Sunrise by Krishna. The original [Marlow's Crystal Optimizer](https://modrinth.com/mod/marlow-crystal-optimizer) (MIT) is by Bram and Marlow. Not affiliated with the original.
 
 > **Not tested in game yet.** It builds, and its patches were checked inside the real Sunrise client without a world. Breaking and placing crystals on a server still has to be tried. See [Testing](#testing).
 

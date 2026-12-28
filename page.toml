@@ -1,6 +1,6 @@
 summary = "Crystals you break disappear at once instead of when the server answers."
 description = """
-A port of [Marlow's Crystal Optimizer](https://modrinth.com/mod/marlow-crystal-optimizer) by Bram and Marlow to Sunrise. Not affiliated with the original.
+Ported to Sunrise by Krishna. The original [Marlow's Crystal Optimizer](https://modrinth.com/mod/marlow-crystal-optimizer) is by Bram and Marlow. Not affiliated with the original.
 
 An end crystal you break normally stays in the way until the server's answer arrives. With this mod it disappears as soon as you hit it, so you can aim and place past it right away.
 
