@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 publish = false
+# The built mod, for players; not part of its own source.
+exclude = ["/download"]
 description = "Marlow's Crystal Optimizer for Sunrise."
 
 [dependencies]

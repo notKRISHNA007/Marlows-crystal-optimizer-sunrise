@@ -19,9 +19,11 @@ The settings are in **Options > Mods**:
 
 This is a native mod for exactly one Sunrise build: Dec 2 (`814d486`).
 
-1. Run `cargo sunrise-mod build`. It writes `target/sunrise-mod/marlowcrystal.smod`.
-2. In the Sunrise launcher, open **Mods**, then the **Installed** tab, and choose **Add from source** > **Local `.smod` file**.
+1. Download [`download/marlowcrystal.smod`](download/marlowcrystal.smod) and install that Sunrise build in the launcher: beside **Play**, choose **A specific version…**, turn on **Dev** and pick `814d486`.
+2. With a profile on that build, open **Mods**, then the **Installed** tab, and choose **Add from source** > **Local `.smod` file**.
 3. The launcher warns that the mod is unreviewed native code. Choose **Install unreviewed mod**, turn the mod on and start the game.
+
+To build it yourself, run `cargo sunrise-mod build` with the mod tool of the same Sunrise build. A newer tool packs a manifest that this build refuses (``unknown field `game` ``).
 
 ## Differences from the original
 
