@@ -1,0 +1,15 @@
+[package]
+name = "mod-marlowcrystal"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Marlow's Crystal Optimizer for Sunrise."
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
+# The update check, on the game's own HTTP stack: ureq 2 with rustls and its bundled root certificates.
+ureq = { version = "2", default-features = false, features = ["tls"] }
+serde_json = "1"
+log = "0.4"

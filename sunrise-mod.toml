@@ -1,0 +1,17 @@
+id = "marlowcrystal"
+name = "Marlow's Crystal Optimizer"
+version = "0.1.0"
+description = "Optimization that fixes waiting on the server after crystal break before end crystal entities are cleaned."
+# TODO: your name.
+authors = []
+license = "MIT"
+credits = "Port of Marlow's Crystal Optimizer by Bram, Marlow (MIT, https://modrinth.com/mod/marlow-crystal-optimizer). Not affiliated with Marlow's Crystal Optimizer."
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+# The Sunrise build this project targets: Dec 2 (814d486). Pin the build you test on.
+[native]
+game = "26.3"
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
