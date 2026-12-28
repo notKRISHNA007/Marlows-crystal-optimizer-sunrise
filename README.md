@@ -2,7 +2,7 @@
 
 Ported to Sunrise by Krishna. The original [Marlow's Crystal Optimizer](https://modrinth.com/mod/marlow-crystal-optimizer) (MIT) is by Bram and Marlow. Not affiliated with the original.
 
-> **Not tested in game yet.** It builds, and its patches were checked inside the real Sunrise client without a world. Breaking and placing crystals on a server still has to be tried. See [Testing](#testing).
+> **Early version.** It builds and runs on Windows in single player. Breaking and placing crystals on a server still has to be tried. See [Testing](#testing).
 
 ## What it does
 
@@ -23,7 +23,19 @@ This is a native mod for exactly one Sunrise build: Dec 2 (`814d486`).
 2. With a profile on that build, open **Mods**, then the **Installed** tab, and choose **Add from source** > **Local `.smod` file**.
 3. The launcher warns that the mod is unreviewed native code. Choose **Install unreviewed mod**, turn the mod on and start the game.
 
-To build it yourself, run `cargo sunrise-mod build` with the mod tool of the same Sunrise build. A newer tool packs a manifest that this build refuses (``unknown field `game` ``).
+### Can't join a server: "incompatible payload geckolib"
+
+This Sunrise build switches on its GeckoLib library whenever a native mod is installed, and then refuses servers without it. This mod doesn't need GeckoLib. Close the game, open the profile's game folder (the one with `options.txt`) and add this line to `sunrise-mods.txt`:
+
+```
+mod.geckolib:false
+```
+
+Remove the line to join a server that does use GeckoLib.
+
+### Building it yourself
+
+Run `cargo sunrise-mod build` with the mod tool of the same Sunrise build. A newer tool packs a manifest that this build refuses (``unknown field `game` ``).
 
 ## Differences from the original
 
