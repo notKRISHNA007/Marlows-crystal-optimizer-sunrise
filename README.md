@@ -84,6 +84,10 @@ On a server, try these:
 - `src/session.rs`, `src/protocol.rs`, `src/notice.rs`: the messages to and from the server.
 - `src/settings.rs`, `src/update.rs`, `src/version.rs`: the settings and the update check.
 
+## Contact
+
+Found a bug in this port, or have a question? Message `kagenou_cid0` on Discord. Please don't report problems with this port to the original authors.
+
 ## License
 
 MIT, as the original. See [LICENSE](LICENSE).
